@@ -24,7 +24,7 @@ The site follows your system light/dark preference by default. A sun/moon button
 
 The first week is **November 17–24, 2026**, in `weeks/2026-11-17/`.
 
-The latest week is **November 23–30, 2026**, in `weeks/2026-11-23/`.
+The latest week is **November 30–December 6, 2026**, in `weeks/2026-11-30/`.
 
 ## How to add a new week
 
