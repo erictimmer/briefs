@@ -34,6 +34,14 @@ COLLECTIONS = [
         "blurb": "A daily brief on Valve Steam Deck and Steam Machine gaming, drawn from multiple sources.",
         "full_label": "Open the full Steam Deck site",
     },
+    {
+        "id": "spies",
+        "dir": "spies",
+        "title": "Spies vs Aliens Brief",
+        "cadence": "Daily",
+        "blurb": "A daily tinfoil-hat brief on UFOs and UAP, spies and secrets, ancient mysteries, the paranormal and wild tech.",
+        "full_label": "Open the full Spies vs Aliens site",
+    },
 ]
 
 WEEK_BLOCK_RE = re.compile(
@@ -43,7 +51,7 @@ WEEK_BLOCK_RE = re.compile(
 H2_RE = re.compile(r"<h2[^>]*>(.*?)</h2>", re.I | re.S)
 WEEK_NOTE_RE = re.compile(r'<p\s+class="week-note"[^>]*>(.*?)</p>', re.I | re.S)
 CARD_RE = re.compile(
-    r'<a\s+class="story-card[^"]*"\s+href="([^"]+)"\s*>(.*?)</a>',
+    r'<a\s+class="(?:story-card|day-card)[^"]*"\s+href="([^"]+)"\s*>(.*?)</a>',
     re.I | re.S,
 )
 IMG_RE = re.compile(r'<img\s+[^>]*src="([^"]+)"[^>]*>', re.I | re.S)
@@ -136,15 +144,22 @@ def enrich_from_page(root: Path, rel_href: str, item: dict) -> None:
             title = strip_tags(match.group(1))
             title = re.sub(r"\s+[—–-]\s+Japan (Tech|Car) News\s*$", "", title)
             title = re.sub(r"\s+[—–-]\s+Steam Deck News\s*$", "", title)
+            title = re.sub(r"\s+[—–-]\s+Spies vs Aliens Brief\s*$", "", title)
             item["title"] = title
     if not item.get("teaser"):
         match = re.search(r'<p\s+class="summary"[^>]*>(.*?)</p>', text, re.I | re.S)
+        if not match:
+            match = re.search(r'<div\s+class="summary"[^>]*>\s*<p[^>]*>(.*?)</p>', text, re.I | re.S)
         if match:
             item["teaser"] = strip_tags(match.group(1))
         else:
-            paras = [strip_tags(p) for p in P_RE.findall(text)]
-            paras = [p for p in paras if p and "Skip to content" not in p]
-            item["teaser"] = paras[0] if paras else ""
+            match = re.search(r'<p\s+class="lede"[^>]*>(.*?)</p>', text, re.I | re.S)
+            if match:
+                item["teaser"] = strip_tags(match.group(1))
+            else:
+                paras = [strip_tags(p) for p in P_RE.findall(text)]
+                paras = [p for p in paras if p and "Skip to content" not in p and "All briefs" not in p]
+                item["teaser"] = paras[0] if paras else ""
     if not item.get("image"):
         match = re.search(
             r'<img\s+[^>]*class="[^"]*hero[^"]*"[^>]*src="([^"]+)"',
@@ -270,7 +285,7 @@ def load_collection(root: Path, col: dict) -> list[dict]:
     prefix = col["dir"]
     items = parse_index(root / prefix / "index.html", prefix)
     if not items:
-        items = fallback_scan(root, prefix, "daily" if col["id"] == "steam" else "weekly")
+        items = fallback_scan(root, prefix, "daily" if col["id"] in ("steam", "spies") else "weekly")
     for item in items:
         item["collection_id"] = col["id"]
         item["collection_title"] = col["title"]
@@ -464,8 +479,8 @@ def render_index(root: Path, collected: dict[str, list[dict]]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Briefs — Japan Tech, Japan Car, Steam Deck</title>
-  <meta name="description" content="A single home for Japan Tech, Japan Car, and Steam Deck &amp; Steam Machine briefs.">
+  <title>Briefs — Japan Tech, Japan Car, Steam Deck, Spies vs Aliens</title>
+  <meta name="description" content="A single home for Japan Tech, Japan Car, Steam Deck &amp; Steam Machine, and Spies vs Aliens briefs.">
   <script>
     (function () {{
       try {{
@@ -484,7 +499,7 @@ def render_index(root: Path, collected: dict[str, list[dict]]) -> str:
     <div class="masthead-inner">
       <p class="site-title"><a href="index.html">Briefs</a></p>
       <div class="masthead-tools">
-        <p class="site-tagline">Japan Tech · Japan Car · Steam Deck</p>
+        <p class="site-tagline">Japan Tech · Japan Car · Steam Deck · Spies vs Aliens</p>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
 {THEME_SVG}
         </button>
@@ -494,7 +509,7 @@ def render_index(root: Path, collected: dict[str, list[dict]]) -> str:
   <main id="main" class="wrap">
     <div class="page-intro">
       <h1>Briefs</h1>
-      <p class="lede">One place to read the Japan Tech and Japan Car weekly roundups and the daily Steam Deck &amp; Steam Machine brief. Latest entries are listed first; each collection has its own archive.</p>
+      <p class="lede">One place to read the Japan Tech and Japan Car weekly roundups and the daily Steam Deck &amp; Steam Machine and Spies vs Aliens briefs. Latest entries are listed first; each collection has its own archive.</p>
       <p class="updated">{html.escape(updated_line)}</p>
     </div>
 
@@ -507,6 +522,7 @@ def render_index(root: Path, collected: dict[str, list[dict]]) -> str:
       <button type="button" role="tab" id="tab-tech" data-tab="tech" aria-controls="panel-tech" aria-selected="false" tabindex="-1">Japan Tech</button>
       <button type="button" role="tab" id="tab-car" data-tab="car" aria-controls="panel-car" aria-selected="false" tabindex="-1">Japan Car</button>
       <button type="button" role="tab" id="tab-steam" data-tab="steam" aria-controls="panel-steam" aria-selected="false" tabindex="-1">Steam Deck</button>
+      <button type="button" role="tab" id="tab-spies" data-tab="spies" aria-controls="panel-spies" aria-selected="false" tabindex="-1">Spies vs Aliens</button>
     </div>
 
     <div role="tabpanel" id="panel-latest" data-tab-panel="latest" aria-labelledby="tab-latest">
@@ -518,7 +534,7 @@ def render_index(root: Path, collected: dict[str, list[dict]]) -> str:
   </main>
   <footer>
     <div class="footer-inner">
-      <p>Updated from local Japan Tech, Japan Car, and Steam Deck brief folders. Hosted on GitHub Pages.</p>
+      <p>Updated from local Japan Tech, Japan Car, Steam Deck, and Spies vs Aliens brief folders. Hosted on GitHub Pages.</p>
     </div>
   </footer>
 </body>

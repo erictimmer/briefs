@@ -49,3 +49,10 @@ h1{font-family:var(--mono);font-size:clamp(1.6rem,5.5vw,2.4rem);line-height:1.15
 .day-card p{margin:.2rem 0;color:var(--mute);font-size:.95rem}
 .footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.4rem 0 2.4rem;color:var(--mute);font-size:.85rem;font-family:var(--mono)}
 @media (max-width:600px){body{font-size:16px}.story,.day-card{grid-template-columns:1fr}.masthead-inner{flex-direction:column;align-items:flex-start}.count{float:none;margin-left:.6rem}}
+
+.leads{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amber);padding:1rem 1.2rem;margin:1.4rem 0 .5rem}
+.leads h2{font-family:var(--mono);font-size:1rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .8rem;color:var(--amber)}
+.leads .story{background:var(--panel2)}
+.lead-badge{display:inline-block;border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;padding:.05em .4em;margin-right:.35rem;vertical-align:2px}
+.sec-tag{color:var(--mute);margin-right:.5rem}
+.summary[hidden]{display:none}
