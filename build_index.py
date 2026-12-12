@@ -42,6 +42,14 @@ COLLECTIONS = [
         "blurb": "A daily tinfoil-hat brief on UFOs and UAP, spies and secrets, ancient mysteries, the paranormal and wild tech.",
         "full_label": "Open the full Spies vs Aliens site",
     },
+    {
+        "id": "adam",
+        "dir": "adam",
+        "title": "Adam Curry Brief",
+        "cadence": "Mon & Thu",
+        "blurb": "A Monday and Thursday digest of Adam Curry's shows, newsletter, blog and Mastodon, with short summaries and links to the originals.",
+        "full_label": "Open the full Adam Curry Brief site",
+    },
 ]
 
 WEEK_BLOCK_RE = re.compile(
@@ -285,7 +293,7 @@ def load_collection(root: Path, col: dict) -> list[dict]:
     prefix = col["dir"]
     items = parse_index(root / prefix / "index.html", prefix)
     if not items:
-        items = fallback_scan(root, prefix, "daily" if col["id"] in ("steam", "spies") else "weekly")
+        items = fallback_scan(root, prefix, "daily" if col["id"] in ("steam", "spies", "adam") else "weekly")
     for item in items:
         item["collection_id"] = col["id"]
         item["collection_title"] = col["title"]
@@ -479,8 +487,8 @@ def render_index(root: Path, collected: dict[str, list[dict]]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Briefs — Japan Tech, Japan Car, Steam Deck, Spies vs Aliens</title>
-  <meta name="description" content="A single home for Japan Tech, Japan Car, Steam Deck &amp; Steam Machine, and Spies vs Aliens briefs.">
+  <title>Briefs — Japan Tech, Japan Car, Steam Deck, Spies vs Aliens, Adam Curry Brief</title>
+  <meta name="description" content="A single home for Japan Tech, Japan Car, Steam Deck &amp; Steam Machine, Spies vs Aliens, and Adam Curry Brief.")>
   <script>
     (function () {{
       try {{
@@ -499,7 +507,7 @@ def render_index(root: Path, collected: dict[str, list[dict]]) -> str:
     <div class="masthead-inner">
       <p class="site-title"><a href="index.html">Briefs</a></p>
       <div class="masthead-tools">
-        <p class="site-tagline">Japan Tech · Japan Car · Steam Deck · Spies vs Aliens</p>
+        <p class="site-tagline">Japan Tech · Japan Car · Steam Deck · Spies vs Aliens · Adam Curry Brief</p>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
 {THEME_SVG}
         </button>
@@ -509,7 +517,7 @@ def render_index(root: Path, collected: dict[str, list[dict]]) -> str:
   <main id="main" class="wrap">
     <div class="page-intro">
       <h1>Briefs</h1>
-      <p class="lede">One place to read the Japan Tech and Japan Car weekly roundups and the daily Steam Deck &amp; Steam Machine and Spies vs Aliens briefs. Latest entries are listed first; each collection has its own archive.</p>
+      <p class="lede">One place to read the Japan Tech and Japan Car weekly roundups and the daily Steam Deck &amp; Steam Machine and Spies vs Aliens briefs, and the Monday and Thursday Adam Curry Brief. Latest entries are listed first; each collection has its own archive.</p>
       <p class="updated">{html.escape(updated_line)}</p>
     </div>
 
@@ -523,6 +531,7 @@ def render_index(root: Path, collected: dict[str, list[dict]]) -> str:
       <button type="button" role="tab" id="tab-car" data-tab="car" aria-controls="panel-car" aria-selected="false" tabindex="-1">Japan Car</button>
       <button type="button" role="tab" id="tab-steam" data-tab="steam" aria-controls="panel-steam" aria-selected="false" tabindex="-1">Steam Deck</button>
       <button type="button" role="tab" id="tab-spies" data-tab="spies" aria-controls="panel-spies" aria-selected="false" tabindex="-1">Spies vs Aliens</button>
+      <button type="button" role="tab" id="tab-adam" data-tab="adam" aria-controls="panel-adam" aria-selected="false" tabindex="-1">Adam Curry</button>
     </div>
 
     <div role="tabpanel" id="panel-latest" data-tab-panel="latest" aria-labelledby="tab-latest">
@@ -534,7 +543,7 @@ def render_index(root: Path, collected: dict[str, list[dict]]) -> str:
   </main>
   <footer>
     <div class="footer-inner">
-      <p>Updated from local Japan Tech, Japan Car, Steam Deck, and Spies vs Aliens brief folders. Hosted on GitHub Pages.</p>
+      <p>Updated from local Japan Tech, Japan Car, Steam Deck, Spies vs Aliens, and Adam Curry brief folders. Hosted on GitHub Pages.</p>
     </div>
   </footer>
 </body>

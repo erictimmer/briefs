@@ -46,7 +46,7 @@
 
   function panelIdFromHash() {
     var raw = (location.hash || "").replace(/^#/, "");
-    if (raw === "tech" || raw === "car" || raw === "steam" || raw === "latest") return raw;
+    if (raw === "tech" || raw === "car" || raw === "steam" || raw === "spies" || raw === "adam" || raw === "latest") return raw;
     return "latest";
   }
 
