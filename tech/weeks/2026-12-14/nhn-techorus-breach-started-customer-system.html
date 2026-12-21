@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NHN Techorus says the breach that hit Uma Musume and other services started with a customer&#x27;s system outside its managed scope — Japan Tech News</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("japan-tech-news-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-bar"></div>
+    <div class="masthead-inner">
+      <p class="site-title"><a href="../../index.html">Japan Tech News</a></p>
+      <div class="masthead-tools">
+        <p class="site-tagline">Weekly roundup from Japanese outlets</p>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M21 14.3A9 9 0 1 1 9.7 3a7 7 0 1 0 11.3 11.3z"/>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>
+            <path d="M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4l1.4-1.4M17 7l1.4-1.4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article class="wrap">
+      <p class="crumb"><a href="../../index.html">All stories</a> · <a href="../../index.html#week-2026-12-14">Week of Dec 14–20, 2026</a></p>
+      <header class="story-header">
+        <span class="tag">Security</span>
+        <h1 class="story-title">NHN Techorus says the breach that hit Uma Musume and other services started with a customer&#x27;s system outside its managed scope</h1>
+        <p class="byline"><span class="source">ITmedia NEWS</span><span aria-hidden="true"> · </span><time datetime="2026-12-21">December 21, 2026</time></p>
+      </header>
+      <figure class="story-hero">
+        <img src="img/nhn-techorus-breach-started-customer-system.jpg" alt="NHN Techorus says the breach that hit Uma Musume and other services started with a customer&#x27;s system outside its managed scope" width="480" height="251">
+      </figure>
+      <div class="summary">
+      <p>NHN Techorus, whose servers came under unauthorized access from December 6 and caused services such as Cygames&#x27; Uma Musume Pretty Derby to stop, explained the intrusion route known so far on December 18. The starting point was a customer&#x27;s system outside the scope of its managed services; that system was breached and the login details for the customer admin screen of the MMDS mail delivery service were stolen.</p>
+      <p>The attacker logged in to the admin screen through the normal procedure, exploited a program vulnerability there to reach an operations management server, and stole credentials such as SSH keys stored on it. Those were used to access multiple servers in the company&#x27;s management area, and the operational connection privileges of those servers let the intrusion reach servers of MMDS contract customers and fully managed hosting customers.</p>
+      <p>Confirmed affected customers include 12 users of the DATAHOTEL fully managed hosting service and all 34 MMDS customers. Data treated as leaked from MMDS includes DKIM private keys used for email signatures, hashed admin-screen passwords, sender and recipient addresses, and the subjects, bodies and attachments of mail queued during the intrusion; the company asked customers to delete the MMDS DKIM records in their DNS. At about 10:30 p.m. on December 17, new unauthorized activity from outside was detected against a business system in the data center and immediately blocked, and its route and scope are under investigation.</p>
+      </div>
+      <aside class="original">
+        <p class="original-label">Original article</p>
+        <p><a href="https://www.itmedia.co.jp/news/article/2612/21/2000004208/">https://www.itmedia.co.jp/news/article/2612/21/2000004208/</a></p>
+        <a class="btn" href="https://www.itmedia.co.jp/news/article/2612/21/2000004208/">Read the original Japanese article</a>
+      </aside>
+      <nav class="story-nav" aria-label="Story">
+      <a class="prev" href="rapidus-noetra-1-9-trillion-yen-fy2027-budget.html">
+        <span class="dir">Previous</span>
+        <span class="nav-title">Japan to budget about ¥1.9 trillion for Rapidus and domestic AI developer Noetra in the fiscal 2027 draft budget</span>
+      </a>
+      <a class="home" href="../../index.html">All stories</a>
+      <a class="next" href="granblue-fantasy-resumes-dec-21-after-breach.html">
+        <span class="dir">Next</span>
+        <span class="nav-title">Granblue Fantasy to resume service around 2 p.m. on Dec 21 after the NHN Techorus breach shutdown</span>
+      </a>
+      </nav>
+    </article>
+  </main>
+  <footer>
+    <div class="footer-inner">
+      <p>Japan Tech News · Week of Dec 14–20, 2026 · Summaries in English; originals remain on the publishers’ sites.</p>
+    </div>
+  </footer>
+</body>
+</html>
