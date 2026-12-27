@@ -44,6 +44,7 @@ Edition content lives as JSON in `/workspace/switch-brief/editions/YYYY-MM-DD.js
        }
 
    Sections, in display order: `Nintendo news`, `Games & releases`, `System updates`, `Reviews`, `Deals`, `Hardware`. Empty sections are left out. `extra` is optional (additional source links). The story's primary link must be the first link in its list item, with `href` as the first attribute (the generator does this).
+   **Top Stories:** add a `"top_stories"` list to the edition JSON with the 3-5 biggest stories, in order: `[{"url": "https://...", "line": "one-line summary"}, ...]`. The URLs must match story `url`s in the same edition. The build puts a Top Stories section of larger feature cards at the top of the edition page and, for the latest edition, on the home page. Without the list, stories marked `"top": true` are used, and if none are marked the builder picks 4 automatically. See `/workspace/switch-brief/RUNBOOK.md`.
 3. Build the pages (this also writes placeholder thumbnails and fixes Previous/Next links on neighbouring editions):
 
        python3 /workspace/switch-brief/build_site.py
